@@ -1,4 +1,4 @@
-pragma solidity >=0.4.21 <0.6.0;
+pragma solidity ^0.6.0;
 
 
 import "../exerciceTemplate.sol";
@@ -28,14 +28,15 @@ contract ex10 is exerciceTemplate {
   event showPrivateVariableInEvent(uint i, uint myVariable);
   event showUserRank(uint i);
 
-  constructor(address payable _studentsOrganAddres, address payable _teachersOrganAddress, address payable _pointsManagerContractAddress) 
-  exerciceTemplate(_studentsOrganAddres, _teachersOrganAddress, _pointsManagerContractAddress) 
-  public
-  {}
+  constructor(ERC20TD _TDERC20) 
+  public 
+  exerciceTemplate(_TDERC20)
+  {
+  }
   
   function setRandomValueStore(uint[20] memory _randomValuesStore) 
   public 
-  onlyTeacher
+  onlyTeachers
   {
    randomValuesStore = _randomValuesStore;
    nextValueStoreRank = 0;
@@ -46,8 +47,7 @@ contract ex10 is exerciceTemplate {
   }
 
   function startExercice() 
-  public 
-  canWorkOnExercice 
+  public  
   {
     privateValues[msg.sender] = randomValuesStore[nextValueStoreRank];
     emit showUserRank(nextValueStoreRank);
@@ -61,14 +61,13 @@ contract ex10 is exerciceTemplate {
 
   function showYouKnowPrivateValue(uint _privateValue) 
   public 
-  canWorkOnExercice 
   {
     require(privateValues[msg.sender] == _privateValue);
     require(exerciceWasStarted[msg.sender] == true);
     
     // Validating exercice
     validateExercice(msg.sender);
-    creditStudent(200, msg.sender);
+    creditStudent(2, msg.sender);
 
   }
 
